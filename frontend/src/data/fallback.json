@@ -1,0 +1,130 @@
+{
+  "profile": {
+    "name": "Adriaan van der Westhuizen",
+    "role_line": "Application Development Graduate | Software Developer",
+    "location": "Cape Town, South Africa",
+    "email": "",
+    "linkedin_url": "https://linkedin.com/in/adriaan-van-der-westhuizen-bb076b33a",
+    "github_url": "https://github.com/CoderA-class",
+    "about": "Application Development graduate bridging software engineering and project management. Strong foundation in Python, HTML, CSS, JS and SQL. Disciplined approach to problem solving and collaboration. Passionate about combining technical expertise and project coordination to deliver efficient, user-focused software.",
+    "hero_kicker": "Application Development Graduate",
+    "hero_image_path": "/portrait-cutout.svg",
+    "availability_text": "Open to work",
+    "current_focus": "",
+    "hero_projects_label": "View projects",
+    "hero_contact_label": "Get in touch",
+    "technical_skills_title": "Tech stack",
+    "professional_skills_title": "Professional",
+    "contact_intro": "For opportunities, questions, or a conversation about a project, send me a message.",
+    "contact_modal_title": "Let’s talk.",
+    "contact_modal_intro": "Send a note about an opportunity, a question, or a project.",
+    "contact_form_title": "Send a message",
+    "footer_text": "Made in Cape Town with React, Flask & Supabase"
+  },
+  "sections": [
+    { "key": "about", "title": "About", "visible": true, "sort_order": 1 },
+    { "key": "skills", "title": "Skills", "visible": true, "sort_order": 2 },
+    { "key": "experience", "title": "Experience", "visible": true, "sort_order": 3 },
+    { "key": "education", "title": "Education", "visible": true, "sort_order": 4 },
+    { "key": "projects", "title": "Selected projects", "visible": true, "sort_order": 5 },
+    { "key": "contact", "title": "Get in touch", "visible": true, "sort_order": 6 }
+  ],
+  "skills": [
+    { "category": "technical", "subgroup": "frontend", "name": "HTML", "sort_order": 1 },
+    { "category": "technical", "subgroup": "frontend", "name": "CSS", "sort_order": 2 },
+    { "category": "technical", "subgroup": "frontend", "name": "JavaScript", "sort_order": 3 },
+    { "category": "technical", "subgroup": "backend", "name": "Java", "sort_order": 1 },
+    { "category": "technical", "subgroup": "backend", "name": "Python", "sort_order": 2 },
+    { "category": "technical", "subgroup": "databases", "name": "MS SQL Server", "sort_order": 1 },
+    { "category": "technical", "subgroup": "databases", "name": "Supabase", "sort_order": 2 },
+    { "category": "technical", "subgroup": "frameworks", "name": "Python Flask", "sort_order": 1 },
+    { "category": "technical", "subgroup": "frameworks", "name": "React", "sort_order": 2 },
+    { "category": "technical", "subgroup": "frameworks", "name": "Spring Boot", "sort_order": 3 },
+    { "category": "professional", "name": "Business analysis", "sort_order": 1 },
+    { "category": "professional", "name": "Project management", "sort_order": 2 },
+    { "category": "professional", "name": "Problem solving", "sort_order": 3 },
+    { "category": "professional", "name": "Collaboration", "sort_order": 4 }
+  ],
+  "experience": [
+    {
+      "title": "Vacation Student, Software Developer",
+      "organization": "Rheinmetall Denel Munition (RDM)",
+      "department": "IT Department",
+      "period": "01 Jul to 27 Nov 2026",
+      "description": "Completed Work-Integrated Learning as part of my diploma. Contributed to improving business operations. Gained experience in project management and business analysis.",
+      "badge": "Work-Integrated Learning",
+      "node_label": "01",
+      "sort_order": 1
+    },
+    {
+      "title": "Sales Assistant",
+      "organization": "Volver Antiques and Collectables (business closed)",
+      "period": "Jan to Feb 2024",
+      "description": "",
+      "node_label": "02",
+      "sort_order": 2
+    }
+  ],
+  "education": [
+    {
+      "qualification": "Diploma in ICT for Application Development",
+      "institution": "Cape Peninsula University of Technology (CPUT)",
+      "period": "2024 to 2026",
+      "status": "Completed 2026",
+      "sort_order": 1
+    },
+    {
+      "qualification": "High School",
+      "institution": "Hugenote High School",
+      "period": "2019 to 2023",
+      "sort_order": 2
+    }
+  ],
+  "projects": [
+    {
+      "slug": "nexus-wholesale-manager",
+      "title": "Nexus, Wholesale Manager",
+      "type": "group_project",
+      "summary": "Resource management system for a small wholesaler: products and stock, point-of-sale sales, customers, suppliers, employees (leave and clock in/out), with notifications.",
+      "problem": "",
+      "role": "",
+      "outcome": "",
+      "tech": ["Spring Boot", "MySQL", "React (Vite)"],
+      "github_url": null,
+      "live_url": null,
+      "image_path": null,
+      "featured": true,
+      "sort_order": 1
+    },
+    {
+      "slug": "forge-fitness-gym-website",
+      "title": "Forge Fitness Gym Website",
+      "type": "group_project",
+      "summary": "Web app for a gym with access levels for the public, registered users, trainers and admins.",
+      "problem": "",
+      "role": "",
+      "outcome": "",
+      "tech": ["React", "Supabase"],
+      "github_url": null,
+      "live_url": null,
+      "image_path": null,
+      "featured": true,
+      "sort_order": 2
+    },
+    {
+      "slug": "gaussian-mixture-model",
+      "title": "Gaussian Mixture Model",
+      "type": "machine_learning",
+      "summary": "Predicts mall customers’ spending scores and segments them into categories.",
+      "problem": "",
+      "role": "",
+      "outcome": "",
+      "tech": ["Machine learning", "Customer segmentation"],
+      "github_url": null,
+      "live_url": null,
+      "image_path": null,
+      "featured": false,
+      "sort_order": 3
+    }
+  ]
+}

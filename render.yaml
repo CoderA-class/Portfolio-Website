@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: adriaan-portfolio
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: FLASK_DEBUG
+        value: "false"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_COOKIE_SAMESITE
+        value: Lax
+      - key: ADMIN_COOKIE_SECURE
+        value: "true"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: IP_HASH_SECRET
+        generateValue: true
