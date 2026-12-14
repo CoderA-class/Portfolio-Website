@@ -170,13 +170,13 @@ main > .section:nth-of-type(odd) { background: var(--gunmetal); }
 .contact-link-button span svg { color: var(--champagne); }
 .contact-dialog-actions .contact-link-button { width: auto; min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
 .modal-backdrop { position: fixed; z-index: 80; inset: 0; display: grid; place-items: center; overflow-y: auto; padding: 20px; background: rgba(15, 23, 42, 0.42); backdrop-filter: blur(4px); }
-.project-modal { width: min(720px, 100%); max-height: min(760px, calc(100dvh - 40px)); overflow-y: auto; padding: clamp(22px, 5vw, 40px); border: 1px solid var(--border); border-radius: var(--radius); background: #fff; box-shadow: 0 28px 90px rgba(15, 23, 42, 0.2); }
+.project-modal { width: min(1120px, 100%); padding: clamp(24px, 3.5vw, 48px); border: 1px solid var(--border); border-radius: var(--radius); background: #fff; box-shadow: 0 28px 90px rgba(15, 23, 42, 0.2); }
 .modal-topline { display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
 .modal-topline .section-label { margin-bottom: 10px; }
 .icon-close { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; border: 1px solid var(--border); border-radius: 8px; color: var(--chrome); background: #fff; cursor: pointer; font-size: 1.5rem; }
 .icon-close:hover { border-color: var(--champagne); color: var(--champagne); }
 .project-modal > .project-type { margin-top: 10px; }
-.project-modal-image { width: 100%; max-height: 320px; margin: 0 0 24px; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--border); border-radius: 10px; background: var(--gunmetal); }
+.project-modal-image { display: block; width: 100%; height: min(42vh, 430px); margin: 0 0 24px; object-fit: contain; border: 1px solid var(--border); border-radius: 10px; background: var(--gunmetal); }
 .project-modal h2 { margin: 0; color: var(--platinum); font: 600 clamp(1.8rem, 5vw, 2.5rem)/1.15 var(--font-display); letter-spacing: -0.05em; }
 .modal-summary { color: var(--chrome); line-height: 1.7; }
 .case-study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 26px; }
@@ -234,6 +234,9 @@ main > .section:nth-of-type(odd) { background: var(--gunmetal); }
   .timeline-node { padding: 8px 0 18px; }
   .project-grid { grid-template-columns: 1fr; gap: 18px; }
   .project-artwork { min-height: 210px; aspect-ratio: 1.55 / 1; }
+  .modal-backdrop { place-items: start center; padding: 12px; }
+  .project-modal { width: 100%; padding: 20px; }
+  .project-modal-image { height: min(32vh, 260px); margin-bottom: 18px; }
   .case-study-grid { grid-template-columns: 1fr; gap: 16px; }
   .contact-links { margin-top: 20px; }
   .footer-content { align-items: flex-start; flex-direction: column; gap: 12px; }
