@@ -178,6 +178,62 @@ class TestPortfolioApi(unittest.TestCase):
         self.assertIsNone(error)
         self.assertIsNone(clean['subgroup'])
 
+    def test_experience_icon_path_is_optional_and_validated(self):
+        clean, error = _clean_payload('experience', {
+            'title': 'Software Developer',
+            'organization': 'Example Company',
+            'period': '2026',
+            'icon_path': '/company-mark.svg',
+        })
+
+        self.assertIsNone(error)
+        self.assertEqual(clean['icon_path'], '/company-mark.svg')
+
+        clean, error = _clean_payload('experience', {
+            'title': 'Software Developer',
+            'organization': 'Example Company',
+            'period': '2026',
+            'icon_path': 'javascript:alert(1)',
+        })
+
+        self.assertIsNone(clean)
+        self.assertIn('SVG', error)
+
+    @patch('backend.app.routes.admin.get_supabase')
+    def test_admin_can_save_an_experience_company_icon(self, get_supabase):
+        experience = {
+            'id': 'experience-id',
+            'title': 'Software Developer',
+            'organization': 'Example Company',
+            'icon_path': '/company-mark.svg',
+            'period': '2026',
+        }
+        supabase = MagicMock()
+        supabase.table.return_value.insert.return_value.execute.return_value.data = [experience]
+        get_supabase.return_value = supabase
+        login = self.client.post('/api/v1/admin/login', json={'password': 'test-admin-password'})
+        csrf_token = login.get_json()['data']['csrf_token']
+
+        response = self.client.post(
+            '/api/v1/admin/content/experience',
+            json={
+                'title': 'Software Developer',
+                'organization': 'Example Company',
+                'icon_path': '/company-mark.svg',
+                'period': '2026',
+            },
+            headers={'X-CSRF-Token': csrf_token},
+        )
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.get_json()['data']['icon_path'], '/company-mark.svg')
+        supabase.table.return_value.insert.assert_called_once_with({
+            'title': 'Software Developer',
+            'organization': 'Example Company',
+            'icon_path': '/company-mark.svg',
+            'period': '2026',
+        })
+
     def test_project_type_defaults_when_project_group_field_is_not_submitted(self):
         clean, error = _clean_payload('projects', {
             'slug': 'new-project',

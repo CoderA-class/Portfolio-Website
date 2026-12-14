@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 RESOURCE_FIELDS = {
     'skills': {'category', 'subgroup', 'name', 'icon_path', 'sort_order'},
-    'experience': {'title', 'organization', 'department', 'period', 'description', 'badge', 'node_label', 'sort_order'},
+    'experience': {'title', 'organization', 'icon_path', 'department', 'period', 'description', 'badge', 'node_label', 'sort_order'},
     'education': {'qualification', 'institution', 'period', 'status', 'sort_order'},
     'projects': {'slug', 'title', 'type', 'summary', 'problem', 'role', 'outcome', 'tech', 'github_url', 'live_url', 'image_path', 'featured', 'sort_order'},
 }
@@ -199,7 +199,7 @@ def _clean_payload(resource, body, partial=False):
                 is_local_svg = value.startswith('/') and not value.startswith('//') and parsed.path.lower().endswith('.svg')
                 is_public_svg = parsed.scheme == 'https' and bool(parsed.netloc) and parsed.path.lower().endswith('.svg')
                 if not (is_local_svg or is_public_svg):
-                    return None, 'Skill icons must use an SVG site path or a complete https URL to an SVG.'
+                    return None, 'Icons must use an SVG site path or a complete https URL to an SVG.'
             if key == 'email' and value and (len(value) > 254 or not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', value)):
                 return None, 'Provide a valid public email address.'
             if len(value) > (10000 if key in {'about', 'summary', 'problem', 'role', 'outcome', 'description'} else 500):

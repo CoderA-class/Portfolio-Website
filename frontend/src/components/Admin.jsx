@@ -50,6 +50,7 @@ const collectionFields = {
   experience: [
     { name: 'title', label: 'Role', required: true },
     { name: 'organization', label: 'Organization', required: true },
+    { name: 'icon_path', label: 'Company icon SVG URL or site path', type: 'icon' },
     { name: 'department', label: 'Department' },
     { name: 'period', label: 'Period', required: true },
     { name: 'description', label: 'Description', type: 'textarea' },
@@ -464,13 +465,18 @@ export default function Admin() {
       </div>;
     }
     if (field.type === 'icon') {
+      const iconPreview = activeTab === 'experience'
+        ? draft.icon_path
+          ? <TechnologyIcon name={draft.organization} iconPath={draft.icon_path} size={24} />
+          : <Icon name="briefcase" size={20} />
+        : <TechnologyIcon name={draft.name} iconPath={draft[field.name]} size={24} />;
       return <div className="admin-field admin-skill-icon-field" key={field.name}>
         {fieldHeading(<label htmlFor={id}>{field.label}</label>)}
         <div className="admin-skill-icon-input">
-          <input id={id} name={field.name} type="text" maxLength="500" placeholder="/technology-icons/react-svgrepo-com.svg" value={draft[field.name] ?? ''} onChange={(event) => setDraft((current) => ({ ...current, [field.name]: event.target.value }))} />
-          <span className="admin-skill-icon-preview"><TechnologyIcon name={draft.name} iconPath={draft[field.name]} size={24} /></span>
+          <input id={id} name={field.name} type="text" maxLength="500" placeholder="/technology-icons/company.svg" value={draft[field.name] ?? ''} onChange={(event) => setDraft((current) => ({ ...current, [field.name]: event.target.value }))} />
+          <span className="admin-skill-icon-preview">{iconPreview}</span>
         </div>
-        <p className="admin-help">Optional SVG URL or site path. Leave blank to use the matching built-in icon.</p>
+        <p className="admin-help">{activeTab === 'experience' ? 'Optional SVG URL or site path. Leave blank to use the briefcase icon.' : 'Optional SVG URL or site path. Leave blank to use the matching built-in icon.'}</p>
       </div>;
     }
     return <label className={`admin-field${field.type === 'textarea' ? ' admin-field-wide' : ''}`} htmlFor={id} key={field.name}>

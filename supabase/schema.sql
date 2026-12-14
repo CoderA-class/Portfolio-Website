@@ -152,6 +152,7 @@ create table if not exists public.experience (
 alter table public.experience add column if not exists id uuid default gen_random_uuid();
 alter table public.experience add column if not exists title text default '';
 alter table public.experience add column if not exists organization text default '';
+alter table public.experience add column if not exists icon_path text;
 alter table public.experience add column if not exists department text;
 alter table public.experience add column if not exists period text default '';
 alter table public.experience add column if not exists description text default '';
