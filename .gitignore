@@ -12,3 +12,6 @@ frontend/.env.*.local
 .pytest_cache/
 .coverage
 .idea/
+.vercel/
+.vercel
+.env*
