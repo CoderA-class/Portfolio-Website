@@ -127,7 +127,7 @@ def _schema_is_out_of_date(error):
 def _schema_out_of_date_error():
     return _error(
         'schema_out_of_date',
-        'The Supabase database schema is out of date. Run supabase/schema.sql in your project’s SQL Editor, reload /admin, and try again.',
+        'The Supabase database schema is out of date. Run supabase/schema.sql in your project’s SQL Editor, reload the editor, and try again.',
         503,
     )
 

@@ -15,6 +15,12 @@ import YPathTimeline from './components/YPathTimeline';
 import './styles/tokens.css';
 import './styles/portfolio.css';
 
+const ADMIN_PATH = '/avdw-control-7f3c9a2d';
+
+function isAdminPath(pathname) {
+  return pathname === ADMIN_PATH || pathname === `${ADMIN_PATH}/`;
+}
+
 export default function App() {
   const [content, setContent] = useState(fallback);
   const [toast, setToast] = useState(null);
@@ -25,13 +31,13 @@ export default function App() {
     window.setTimeout(() => setToast(null), 4200);
   }, []);
   useEffect(() => {
-    if (window.location.pathname === '/admin' || window.location.pathname === '/admin/') return undefined;
+    if (isAdminPath(window.location.pathname)) return undefined;
     let active = true;
     loadPortfolio().then((data) => { if (active) setContent(data); });
     return () => { active = false; };
   }, []);
 
-  if (window.location.pathname === '/admin' || window.location.pathname === '/admin/') return <Admin />;
+  if (isAdminPath(window.location.pathname)) return <Admin />;
   if (window.location.pathname !== '/' && window.location.pathname !== '/index.html') return <NotFound />;
 
   const profile = { ...fallback.profile, ...(content.profile || {}) };

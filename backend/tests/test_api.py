@@ -229,13 +229,19 @@ class TestPortfolioApi(unittest.TestCase):
         self.assertIsNone(clean)
         self.assertEqual(error, 'URL slug is required.')
 
-    def test_frontend_and_admin_route_share_the_flask_origin(self):
-        for path in ('/', '/admin', '/admin/'):
+    def test_frontend_and_private_editor_route_share_the_flask_origin(self):
+        for path in ('/', '/avdw-control-7f3c9a2d', '/avdw-control-7f3c9a2d/'):
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
                 self.assertIn('Portfolio', response.get_data(as_text=True))
                 response.close()
+
+        for path in ('/admin', '/admin/'):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 404)
+                self.assertEqual(response.get_json()['error']['code'], 'not_found')
 
     def test_health_is_available_without_supabase(self):
         response = self.client.get('/api/v1/health')

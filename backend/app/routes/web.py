@@ -11,6 +11,8 @@ web = Blueprint('web', __name__)
 def frontend(requested_path):
     if requested_path == 'api' or requested_path.startswith('api/'):
         return jsonify(error={'code': 'not_found', 'message': 'The requested API resource was not found.'}), 404
+    if requested_path in {'admin', 'admin/'}:
+        return jsonify(error={'code': 'not_found', 'message': 'The requested page was not found.'}), 404
 
     frontend_dist = Path(current_app.config.get(
         'FRONTEND_DIST', Path(__file__).resolve().parents[3] / 'frontend' / 'dist'
