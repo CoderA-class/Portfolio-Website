@@ -19,13 +19,12 @@ export default function Projects({ projects, profile, title = 'Selected projects
         <div className="project-grid">
           {projects.map((project) => {
             const imageUrl = getImageUrl(project.image_path);
-            const typeLabel = project.type === 'machine_learning' ? 'Machine learning' : 'Group project';
             return (
               <article className="project-card" key={project.slug}>
                 <button className="project-preview" type="button" onClick={() => setActiveProject(project)} aria-label={`View case study for ${project.title}`}>
                   <span className="project-artwork">
                     {imageUrl && <img className="project-image" src={imageUrl} alt={`${project.title} screenshot`} loading="lazy" onError={(event) => { event.currentTarget.remove(); }} />}
-                    <span className="project-overlay"><span className="project-type">{typeLabel}</span><span className="project-overlay-title">{project.title}</span></span>
+                    <span className="project-overlay"><span className="project-overlay-title">{project.title}</span></span>
                   </span>
                   <span className="project-card-content"><span className="project-summary">{project.summary}</span></span>
                 </button>
